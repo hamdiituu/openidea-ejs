@@ -1,0 +1,25 @@
+id = "hamdi.ejs"
+name = "EJS for Express"
+version = "0.3.1"
+icon = "icons/percent.svg"
+description = "Edit EJS templates with HTML and embedded JavaScript syntax highlighting."
+authors = ["Hamdi"]
+categories = ["languages"]
+engines.openidea = "^1.2"
+
+[[contributes.languages]]
+path = "languages/ejs.toml"
+
+[[contributes.customEditors]]
+id = "source"
+title = "EJS"
+patterns = ["*.ejs"]
+priority = "default"
+layout = "preview"
+web = "web/index.html"
+
+[[contributes.fileIcons]]
+id = "percent"
+patterns = ["*.ejs"]
+icon = "icons/percent.svg"
+iconDark = "icons/percent.svg"
