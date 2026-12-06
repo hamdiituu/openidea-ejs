@@ -1,0 +1,22 @@
+name: Publish EJS 0.3.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-0.3.1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and publish signed package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          file=hamdi.ejs-0.3.1.oiplugin
+          gh api "repos/$GH_REPO/contents/dist/$file?ref=15e741cd7ab1aa77d1e0be11357fd606bddaf37f" --jq '.content' | base64 -d > "$file"
+          echo "2d6c2b71634b06fdfde711a3725302fc4d265829d13f6ad5669a988d560580fc  $file" | sha256sum -c -
+          gh release create v0.3.1 "$file" --target 15e741cd7ab1aa77d1e0be11357fd606bddaf37f --title "EJS for Express 0.3.1" --notes "Signed OpenIDEA plugin with EJS syntax highlighting and template completions."
